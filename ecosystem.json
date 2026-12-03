@@ -251,6 +251,14 @@
       "notes": "Kaneo project management app (pnpm 10 workspace, `onlyBuiltDependencies`) on vite-plus 1.0.0 through the catalog, with `vitest` 5.0.3. Scripts run `vp run -r`, `vp check`, and `vp fmt`. Every CI job runs on Blacksmith runners (`blacksmith-4vcpu-ubuntu-2404`) that the fork does not have, so test PRs get no checks; validate locally. GitHub disabled Actions on this fork: no workflow has run since the v1.7.0 smoke PR on 2026-11-16, and `gh workflow run` fails with `Actions has been disabled for this repository`. Keep it for local verification: run the `vp migrate` harness, then `vp check` and `vp run -r build` against the preview; both passed in the v1.8.0 sweep. Its other CI jobs need Docker or Gradle."
     },
     {
+      "name": "laravel-rust",
+      "upstream": "laravel/rust",
+      "branch": "0.x",
+      "packageManager": "npm",
+      "monorepo": false,
+      "notes": "Laravel Rust, a full-stack Rust web framework with an Inertia and React frontend, on vite-plus 1.8.0 with npm (`package-lock.json`). `vite` is aliased to `@voidzero-dev/vite-plus-core` in `dependencies` and in `overrides`. Scripts run `vp dev`, `vp build`, and `vp check`, and `vite.config.ts` uses `lazyPlugins` and type-aware lint with `typeCheck`. `ci.yml` runs on `pull_request` without secrets. Its `Frontend` job runs `npm ci`, `npm run types:check` (`tsc --noEmit`), `npm run check` (`vp check`), and `npm run build` (`vp build`) on Node.js 24. Its `Rust` job runs `cargo fmt`, `cargo clippy`, and `cargo test` with a Postgres service and does not use Vite+."
+    },
+    {
       "name": "local-studio",
       "upstream": "sybil-solutions/local-studio",
       "branch": "main",
