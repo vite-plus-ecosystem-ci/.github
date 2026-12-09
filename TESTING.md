@@ -52,7 +52,7 @@ The set of forks changes over time, because maintainers add repos and remove rep
 
 These forks have three properties that are easy to miss:
 
-1. **The tracked branch is often not the default branch.** `gh repo clone` checks out the fork's default branch, which the fork inherits from upstream. For several repos that branch is the wrong branch to test. For example, `vue-core` tracks `minor`, `varlet` tracks `dev`, `Ivy-Framework` tracks `development`, `media-processors` tracks `develop`, `vueleaflet` tracks `next`, and seven repos track `master`. Always check out the `branch` value from `ecosystem.json`.
+1. **The tracked branch is often not the default branch.** `gh repo clone` checks out the fork's default branch, which the fork inherits from upstream. For several repos that branch is the wrong branch to test. For example, `vue-core` tracks `minor`, `varlet` tracks `dev`, `Ivy-Framework` tracks `development`, `media-processors` tracks `develop`, and seven repos track `master`. Always check out the `branch` value from `ecosystem.json`.
 2. **The fork name can differ from the upstream repo name.** Maintainers create forks with `--fork-name` to keep a stable, unambiguous name. For example, `vue-core` comes from `vuejs/core`, `react-hookz-web` comes from `react-hookz/web`, and `dotabod-backend` comes from `dotabod/backend`.
 3. **You must enable GitHub Actions on the fork.** If Actions stays off, fork CI never runs. New forks start with Actions off. Scheduled workflows keep the `disabled_fork` state even after you turn on the repo-level setting, because that setting does not activate them.
 
