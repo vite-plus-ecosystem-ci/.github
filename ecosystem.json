@@ -307,6 +307,14 @@
       "notes": "project-side: `@stylexjs/unplugin` wants `unplugin ^2` while the repo installs 3.x. A regenerated lockfile makes this fatal under `strictPeerDependencies: true`; set it to false on the test branch. `binaries (macos-14)` fails at codesigning because the fork has no signing secrets."
     },
     {
+      "name": "next-intl",
+      "upstream": "amannn/next-intl",
+      "branch": "main",
+      "packageManager": "pnpm",
+      "monorepo": true,
+      "notes": "Next.js internationalization workspace on pnpm 12 with `vite-plus` at `^1.9.0`. On pull requests, `main.yml` runs `pnpm install`, `pnpm check` (including `vp check`), and `pnpm turbo run lint build test --affected` on Node 22. Both `next-intl` and `use-intl` use `vp pack` and `vp test`. The workspace sets a three-day minimum release age and `trustPolicy: no-downgrade`. For preview builds, add `vite-plus` and `@voidzero-dev/*` to `minimumReleaseAgeExclude` and `trustPolicyExclude` on the test branch. When syncing the fork, watch for version commits and tags from `release.yml` on pushes to `main` or `next`."
+    },
+    {
       "name": "nostalgist",
       "upstream": "arianrhodsandlot/nostalgist",
       "branch": "main",
