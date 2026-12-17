@@ -211,6 +211,14 @@
       "notes": "GitHub disabled Actions on this fork: no workflow has run since the v1.7.0 smoke PR on 2026-11-16, and `gh workflow run` fails with `Actions has been disabled for this repository`. Keep it for local verification: run the `vp migrate` harness, then its main CI commands against the preview in CI order (`vp run dev:setup`, `vp run build:all`, `vp run build:api-docs`, `vp run copy-package-docs`, `vp check`, and `vp test`). `vp check` and `vp build` fail on missing generated files if you skip the setup steps. All six passed in the v1.8.0 sweep. project-side: `example/server-graphql/scripts/generate-graphql.tsx` imports `oxfmt` without declaring it, so it only resolves through hoisting. Fails with `Cannot find package 'oxfmt'` whenever the lockfile is regenerated. Unrelated to vite-plus. `vp migrate` no longer stops on the Vitest v5 `benchmark-api` block: it passed in the v1.7.0 and v1.8.0 sweeps. `packages/fate/src/cli.ts` calls the plugin's `load` hook directly. Upstream now passes an options object (`attributes` and `rawId`), so the earlier `{} as never` fix for TS2554 is no longer needed. Rolldown 1.5 adds a required `phase` property to the `load` options: on the test branch, add `phase: 'evaluation'` to that object. Without it, typedoc in `vp run build:api-docs` reports TS2345."
     },
     {
+      "name": "freshbos",
+      "upstream": "wesbos/freshbos",
+      "branch": "main",
+      "packageManager": "pnpm",
+      "monorepo": true,
+      "notes": "Cloudflare Workers app in a single-package pnpm 12 workspace. The catalog pins `vite-plus` 1.11.0 and aliases `vite` to `@voidzero-dev/vite-plus-core` 8.4.4000. On pull requests, `ci.yml` uses `setup-vp` on Node 22 and 24 to run `vp run check`, `vp test`, and `vp run build`. It then checks `cf deploy --dry-run --prebuilt` and smoke-tests `cf dev` and `vp preview` without Cloudflare credentials. The `minimumReleaseAgeExclude` entries specify exact versions. For preview builds, add `vite-plus` and `@voidzero-dev/*` to that list on the test branch. Keep `update-freshbos.yml` disabled on the fork to prevent weekly update PRs and issues."
+    },
+    {
       "name": "gitify",
       "upstream": "gitify-app/gitify",
       "branch": "main",
