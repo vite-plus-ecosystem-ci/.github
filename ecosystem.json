@@ -211,6 +211,14 @@
       "notes": "GitHub disabled Actions on this fork: no workflow has run since the v1.7.0 smoke PR on 2026-11-16, and `gh workflow run` fails with `Actions has been disabled for this repository`. Keep it for local verification: run the `vp migrate` harness, then its main CI commands against the preview in CI order (`vp run dev:setup`, `vp run build:all`, `vp run build:api-docs`, `vp run copy-package-docs`, `vp check`, and `vp test`). `vp check` and `vp build` fail on missing generated files if you skip the setup steps. All six passed in the v1.8.0 sweep. project-side: `example/server-graphql/scripts/generate-graphql.tsx` imports `oxfmt` without declaring it, so it only resolves through hoisting. Fails with `Cannot find package 'oxfmt'` whenever the lockfile is regenerated. Unrelated to vite-plus. `vp migrate` no longer stops on the Vitest v5 `benchmark-api` block: it passed in the v1.7.0 and v1.8.0 sweeps. `packages/fate/src/cli.ts` calls the plugin's `load` hook directly. Upstream now passes an options object (`attributes` and `rawId`), so the earlier `{} as never` fix for TS2554 is no longer needed. Rolldown 1.5 adds a required `phase` property to the `load` options: on the test branch, add `phase: 'evaluation'` to that object. Without it, typedoc in `vp run build:api-docs` reports TS2345. Oxlint 1.98 applies `no-unused-private-class-members` to TypeScript `private` members (oxc-project/oxc#29845). Since the v1.11.0 sweep, `vp check` reports `hydrationData` in `packages/fate/src/client.ts`. The class reads it only through `(this.refSource ?? this).hydrationData`. typescript-eslint reports the same: its rule docs list a receiver that needs type information as a limitation. This is not a vite-plus regression. On the test branch, put `// oxlint-disable-next-line no-unused-private-class-members` above each reported member so that `vp check` still gives a signal."
     },
     {
+      "name": "freshbos",
+      "upstream": "wesbos/freshbos",
+      "branch": "main",
+      "packageManager": "pnpm",
+      "monorepo": true,
+      "notes": "Cloudflare Workers app in a single-package pnpm 12 workspace. The catalog pins `vite-plus` 1.11.0 and aliases `vite` to `@voidzero-dev/vite-plus-core` 8.4.4000. On pull requests, `ci.yml` uses `setup-vp` on Node 22 and 24 to run `vp run check`, `vp test`, and `vp run build`. It then checks `cf deploy --dry-run --prebuilt` and smoke-tests `cf dev` and `vp preview` without Cloudflare credentials. The `minimumReleaseAgeExclude` entries specify exact versions. For preview builds, add `vite-plus` and `@voidzero-dev/*` to that list on the test branch. Keep `update-freshbos.yml` disabled on the fork to prevent weekly update PRs and issues."
+    },
+    {
       "name": "gitify",
       "upstream": "gitify-app/gitify",
       "branch": "main",
@@ -305,6 +313,14 @@
       "packageManager": "pnpm",
       "monorepo": true,
       "notes": "project-side: `@stylexjs/unplugin` wants `unplugin ^2` while the repo installs 3.x. A regenerated lockfile makes this fatal under `strictPeerDependencies: true`; set it to false on the test branch. `binaries (macos-14)` fails at codesigning because the fork has no signing secrets."
+    },
+    {
+      "name": "next-intl",
+      "upstream": "amannn/next-intl",
+      "branch": "main",
+      "packageManager": "pnpm",
+      "monorepo": true,
+      "notes": "Next.js internationalization workspace on pnpm 12 with `vite-plus` at `^1.9.0`. On pull requests, `main.yml` runs `pnpm install`, `pnpm check` (including `vp check`), and `pnpm turbo run lint build test --affected` on Node 22. Both `next-intl` and `use-intl` use `vp pack` and `vp test`. The workspace sets a three-day minimum release age and `trustPolicy: no-downgrade`. For preview builds, add `vite-plus` and `@voidzero-dev/*` to `minimumReleaseAgeExclude` and `trustPolicyExclude` on the test branch. When syncing the fork, watch for version commits and tags from `release.yml` on pushes to `main` or `next`."
     },
     {
       "name": "nostalgist",
