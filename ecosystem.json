@@ -131,6 +131,14 @@
       "notes": "CI triggers on push only; PRs do not run CI unless the workflow adds a pull_request trigger"
     },
     {
+      "name": "deoptkit",
+      "upstream": "Saeris/deoptkit",
+      "branch": "main",
+      "packageManager": "yarn",
+      "monorepo": true,
+      "notes": "V8 deoptimization toolkit in a Yarn 4.19 workspace. On pull requests to `main`, `ci.yml` uses `setup-vp` on Node 24, LTS, and latest across Linux, macOS, and Windows. It runs `vp -C packages/deoptkit pack` and `vp -C extensions/deoptkit-vscode pack` before `vp check` and `vp test`. For preview builds, update the `.yarnrc.yml` catalog and the root `package.json` resolutions together. Add `vite-plus` and `@voidzero-dev/*` to `npmPreapprovedPackages` on the test branch to pass Yarn's age gate."
+    },
+    {
       "name": "digital-signature",
       "upstream": "Jisu-Woniu/digital-signature",
       "branch": "main",
